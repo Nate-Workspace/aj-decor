@@ -1,0 +1,294 @@
+---
+// src/pages/gallery.astro
+
+import PageLayout from "../layouts/page-layout.astro";
+
+import NavBar from "../components/nav-bar.astro";
+
+import {
+	galleryCategories,
+	galleryImages,
+	galleryStats,
+} from "../data/gallery-data";
+
+import "../styles/gallery.styles.scss";
+import GalleryIcon from "../components/gallery-icon.astro";
+
+const categories = galleryCategories;
+
+const allImages = galleryImages;
+
+const stats = galleryStats;
+---
+
+<PageLayout>
+	<NavBar />
+
+	<!-- Hero Section -->
+
+	<section class="gallery-hero">
+		<div class="hero-bg-pattern"></div>
+
+		<div class="gallery-hero-content">
+			<span class="hero-badge">Portfolio Showcase</span>
+
+			<h1 class="hero-main-title">Our Gallery</h1>
+
+			<p class="hero-subtitle">
+				Explore our portfolio of beautifully crafted events and decorations.
+				Each project tells a unique story of love, celebration, and attention to
+				detail.
+			</p>
+		</div>
+	</section>
+
+	<!-- Stats Section -->
+
+	<section class="gallery-stats">
+		<div class="stats-background">
+			<div class="stats-pattern"></div>
+		</div>
+
+		<div class="stats-container">
+			{
+				stats.map((stat, index) => (
+					<div class="stat-item" data-index={index}>
+						<div class="stat-icon">
+							<GalleryIcon index={index} />
+						</div>
+
+						<span class="stat-number" data-count={stat.number}>
+							{stat.number}
+						</span>
+
+						<span class="stat-label">{stat.label}</span>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- Filter Section -->
+
+	<section class="gallery-filter">
+		<div class="filter-container">
+			<div class="filter-header">
+				<h2 class="filter-title">Explore Our Work</h2>
+
+				<p class="filter-subtitle">Filter by category to find inspiration</p>
+			</div>
+
+			<div class="filter-buttons">
+				<button class="filter-btn active" data-filter="all">
+					<span>All Works</span>
+
+					<span class="filter-count">{allImages.length}</span>
+				</button>
+
+				{
+					categories
+
+						.filter((cat) => cat.id !== "all")
+
+						.map((category) => {
+							const count = allImages.filter(
+								(img) => img.category === category.id
+							).length;
+
+							return (
+								<button class="filter-btn" data-filter={category.id}>
+									<span>{category.name}</span>
+
+									<span class="filter-count">{count}</span>
+								</button>
+							);
+						})
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- Gallery Grid Section -->
+
+	<section class="gallery-grid-section">
+		<div class="gallery-container">
+			<div class="gallery-grid" id="gallery-grid">
+				{
+					allImages.map((image, index) => (
+						<div
+							class="gallery-item"
+							data-category={image.category}
+							data-id={image.id}
+							data-index={index}
+						>
+							<div class="gallery-image-wrapper">
+								<img
+									src={image.src}
+									alt={image.alt}
+									class="gallery-image"
+									loading="lazy"
+								/>
+
+								<div class="gallery-overlay">
+									<div class="overlay-content">
+										<div class="category-badge">
+											{categories.find((c) => c.id === image.category)?.name ||
+												image.category}
+										</div>
+
+										<h3 class="gallery-title">{image.title}</h3>
+
+										<p class="gallery-description">{image.description}</p>
+
+										<button class="view-button">
+											<span>View Details</span>
+
+											<svg
+												width="16"
+												height="16"
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+											>
+												<path d="M5 12h14M12 5l7 7-7 7" />
+											</svg>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					))
+				}
+			</div>
+
+			<!-- No Results Message -->
+
+			<div class="no-results" id="no-results" style="display: none;">
+				<div class="no-results-icon">
+					<svg
+						width="64"
+						height="64"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+					>
+						<circle cx="11" cy="11" r="8"></circle>
+
+						<path d="m21 21-4.35-4.35"></path>
+					</svg>
+				</div>
+
+				<h3 class="no-results-title">No results found</h3>
+
+				<p class="no-results-text">Try selecting a different category</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+
+	<section class="gallery-cta">
+		<div class="cta-background">
+			<div class="cta-pattern"></div>
+		</div>
+
+		<div class="cta-container">
+			<div class="cta-content">
+				<h2 class="cta-title">Inspired by Our Work?</h2>
+
+				<p class="cta-description">
+					Let's create something beautiful together for your next event. Contact
+					us to discuss your vision and requirements.
+				</p>
+
+				<div class="cta-buttons">
+					<a href="/contact" class="btn-primary">
+						<span>Start Your Project</span>
+
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+						>
+							<path d="M5 12h14M12 5l7 7-7 7"></path>
+						</svg>
+					</a>
+
+					<a href="/services" class="btn-secondary">
+						<span>View Services</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Lightbox Modal -->
+
+	<div class="lightbox-modal" id="lightbox">
+		<div class="lightbox-backdrop"></div>
+
+		<div class="lightbox-content">
+			<div class="lightbox-image-wrapper">
+				<img id="lightbox-img" src="" alt="" class="lightbox-image" />
+			</div>
+
+			<div class="lightbox-info">
+				<span id="lightbox-category" class="lightbox-category"></span>
+
+				<h3 id="lightbox-title" class="lightbox-title"></h3>
+
+				<p id="lightbox-desc" class="lightbox-description"></p>
+			</div>
+
+			<button class="lightbox-close" id="lightbox-close" aria-label="Close">
+				<svg
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+				>
+					<line x1="18" y1="6" x2="6" y2="18"></line>
+
+					<line x1="6" y1="6" x2="18" y2="18"></line>
+				</svg>
+			</button>
+
+			<button
+				class="lightbox-nav prev"
+				id="lightbox-prev"
+				aria-label="Previous"
+			>
+				<svg
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+				>
+					<polyline points="15 18 9 12 15 6"></polyline>
+				</svg>
+			</button>
+
+			<button class="lightbox-nav next" id="lightbox-next" aria-label="Next">
+				<svg
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+				>
+					<polyline points="9 18 15 12 9 6"></polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+</PageLayout>
+
+<script src="../scripts/gallery-script.js"></script>

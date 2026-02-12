@@ -1,0 +1,26 @@
+---
+import "../../styles/components/home-header.styles.scss";
+import NavBar from "../nav-bar.astro";
+import homeHeroImage from "../../assets/images/home-hero-image2.jpg";
+---
+
+<section class="hero-section">
+	<!-- Hero background with overlay -->
+	<div class="hero-background">
+		<img
+			src={homeHeroImage.src}
+			alt="Beautifully decorated outdoor wedding ceremony"
+			class="hero-bg-image"
+		/>
+		<div class="hero-overlay"></div>
+	</div>
+	<!-- Navbar positioned above background -->
+	<NavBar />
+
+	<div class="hero-content">
+		<h1 class="home-hero-title">
+			A Historic <span class="text-accent">Venue</span>
+		</h1>
+		<h2 class="abstract-font">historical</h2>
+	</div>
+</section>

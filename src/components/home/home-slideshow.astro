@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import heroImage1 from "../../assets/images/hero-1.jpg";
+import heroImage2 from "../../assets/images/hero-2.jpg";
+import heroImage3 from "../../assets/images/hero-3.jpg";
+
+import "../../styles/home-slideshow.styles.scss";
+
+const heroImages = [heroImage1, heroImage2, heroImage3];
+---
+
+<div class="hero-carousel">
+	<div class="carousel-track">
+		{
+			heroImages.map((image, index) => (
+				<div
+					class={`carousel-slide ${index === 0 ? "active" : ""}`}
+					data-index={index}
+				>
+					<Image
+						src={image}
+						alt={`Hero image ${index + 1}`}
+						width={1600}
+						height={900}
+						format="webp"
+						class="carousel-image"
+					/>
+				</div>
+			))
+		}
+	</div>
+
+	<!-- Carousel Controls -->
+	<div class="carousel-controls">
+		<button class="carousel-prev" aria-label="Previous image">‹</button>
+		<div class="carousel-dots">
+			{
+				heroImages.map((_, index) => (
+					<button
+						class={`carousel-dot ${index === 0 ? "active" : ""}`}
+						data-index={index}
+						aria-label={`Go to image ${index + 1}`}
+					/>
+				))
+			}
+		</div>
+		<button class="carousel-next" aria-label="Next image">›</button>
+	</div>
+</div>
+
+<script is:inline src="../../scripts/home-slideshow.js"></script>

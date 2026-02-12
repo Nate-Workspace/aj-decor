@@ -1,0 +1,131 @@
+---
+// This component provides the site-wide footer structure, links, and contact information.
+import { navLinks } from "../data/nav-link.js";
+import { socialLinksData } from "../data/social-link.js";
+
+import logoAJ from "../assets/logo/aj-decor-logo.png";
+import "../styles/components/footer.styles.scss";
+
+// Split navLinks into two columns for the design
+const half = Math.ceil(navLinks.length / 2);
+const navCol1 = navLinks.slice(0, half);
+const navCol2 = navLinks.slice(half);
+---
+
+<footer class="site-footer">
+	<!-- TOP Button -->
+	<a href="#" class="top-button" aria-label="Back to Top">
+		<span class="top-text">TOP</span>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			width="24"
+			height="24"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			class="lucide lucide-chevron-up"
+		>
+			<path d="m18 15-6-6-6 6"></path>
+		</svg>
+	</a>
+
+	<div class="footer-container">
+		<!-- Main Content Grid -->
+		<div class="footer-content-grid">
+			<!-- Column 1: Stay Up To Date (Newsletter) -->
+			<div class="footer-col footer-newsletter">
+				<h4 class="col-title">STAY UP TO DATE</h4>
+				<p class="newsletter-text">
+					Want to get updates about our latest events and offers? Subscribe to
+					our channel.
+				</p>
+				<div class="email-form">
+					<input
+						type="email"
+						placeholder="EMAIL"
+						class="email-input"
+						aria-label="Enter your email address"
+					/>
+					<button type="submit" class="subscribe-button">SUBSCRIBE</button>
+				</div>
+			</div>
+
+			<!-- Column 2: Logo and Placeholder Text -->
+			<div class="footer-col footer-logo-socials">
+				<h2 class="footer-logo">
+					<img src={logoAJ.src} alt="AJ Decor and Event Organizer Logo" />
+				</h2>
+				<p>AJ Decor and Event Organizer</p>
+				<div class="logo-placeholder-text">
+					<p>Follow Us</p>
+				</div>
+				<div class="social-links">
+					{
+						socialLinksData.map((social) => (
+							<a
+								href={social.href}
+								class="social-link"
+								aria-label={social.ariaLabel}
+							>
+								<img
+									src={social.icon.src}
+									alt={social.ariaLabel}
+									class={social.iconClass}
+								/>
+							</a>
+						))
+					}
+				</div>
+			</div>
+
+			<!-- Column 3: Navigation Links -->
+			<div class="footer-col footer-nav">
+				<h4 class="col-title">NAVIGATE</h4>
+				<div class="nav-links-wrapper">
+					<div class="nav-links-col">
+						{
+							navCol1.map((link) => (
+								<a href={link.href} class="footer-link">
+									{link.name}
+								</a>
+							))
+						}
+					</div>
+					<div class="nav-links-col">
+						{
+							navCol2.map((link) => (
+								<a href={link.href} class="footer-link">
+									{link.name}
+								</a>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Bottom Copyright Bar -->
+	<div class="copyright-bar">
+		<div class="divider-line"></div>
+		<p class="copyright">
+			&copy; COPYRIGHT {new Date().getFullYear()} | ALL RIGHTS RESERVED | AJ DECOR
+			AND EVENT |
+			<span>
+				Developed By
+				<a
+					href="https://next-dev-8cb62.web.app/"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					NextDev
+				</a>
+			</span>
+		</p>
+
+		<div class="divider-line"></div>
+	</div>
+</footer>

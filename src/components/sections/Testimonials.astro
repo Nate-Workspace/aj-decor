@@ -1,0 +1,55 @@
+---
+const testimonials = [
+	{
+		name: "Fernando Soler",
+		role: "Telecommunication Engineer",
+		text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+	},
+	{
+		name: "Fernando Soler",
+		role: "Telecommunication Engineer",
+		text: "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.",
+	},
+	{
+		name: "Ilene Pollard",
+		role: "Head of Agricultural Group",
+		text: "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.",
+	},
+	{
+		name: "Ed Sisko",
+		role: "Photographer",
+		text: "Ut dolorem eum fugiat quo voluptas nulla pariatur at vero eos et accusamus.",
+	},
+];
+---
+
+<section class="testimonials">
+	<div class="testimonials__inner">
+		<div class="testimonials__header">
+			<div class="testimonials__header-icon">,,</div>
+			<h2 class="testimonials__header-title">Testimonies</h2>
+		</div>
+
+		<div class="testimonials__grid">
+			{
+				testimonials.map((t) => (
+					<article class="testimonials__card">
+						<div class="testimonials__card-head">
+							<div class="testimonials__card-avatar" />
+							<div class="testimonials__card-header-text-wrapper">
+								<p class="testimonials__card-name">{t.name}</p>
+								<p class="testimonials__card-role">{t.role}</p>
+							</div>
+						</div>
+						<p class="testimonials__card-text">{t.text}</p>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="testimonials__arrows">
+			<button>‹</button>
+			<button>›</button>
+		</div>
+	</div>
+</section>

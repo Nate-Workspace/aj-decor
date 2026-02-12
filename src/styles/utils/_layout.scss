@@ -1,0 +1,24 @@
+@use "./variables" as *;
+
+.page {
+	min-height: 100vh;
+	background-color: $bg-main;
+}
+
+.container {
+	width: 100%;
+	max-width: 1120px;
+	margin: 0 auto;
+	padding-inline: 1.5rem;
+	box-sizing: border-box;
+	overflow-x: hidden;
+
+	@media (min-width: 768px) {
+		padding-inline: 2rem;
+	}
+
+	@media (min-width: 1024px) {
+		padding-inline: 0;
+		max-width: 1120px;
+	}
+}

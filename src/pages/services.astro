@@ -1,0 +1,195 @@
+---
+// src/pages/services.astro
+import PageLayout from "../layouts/page-layout.astro";
+import NavBar from "../components/nav-bar.astro";
+import { servicesData, packagesData } from "../data/services-data";
+import "../styles/services.styles.scss";
+---
+
+<PageLayout>
+	<NavBar />
+
+	<!-- Hero Section with Animated Background -->
+	<section class="services-hero">
+		<div class="hero-bg-pattern"></div>
+		<div class="services-hero-content">
+			<span class="hero-badge">Excellence in Every Detail</span>
+			<h1 class="hero-main-title">Our Services</h1>
+			<p class="hero-subtitle">
+				Transforming every occasion into an unforgettable experience with
+				elegant, intentional, and beautifully curated spaces that tell your
+				unique story.
+			</p>
+			<div class="hero-scroll-indicator">
+				<span>Explore</span>
+				<svg
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+				>
+					<path d="M12 5v14M19 12l-7 7-7-7"></path>
+				</svg>
+			</div>
+		</div>
+	</section>
+
+	<!-- Services Section with Enhanced Layout -->
+	<section class="all-services-section">
+		<div class="services-container">
+			<div class="section-header">
+				<span class="section-tag">What We Offer</span>
+				<h2 class="section-title">Comprehensive Event Solutions</h2>
+				<p class="section-description">
+					From intimate gatherings to grand celebrations, we provide complete
+					decoration and organizing services for every special moment in your
+					life.
+				</p>
+			</div>
+
+			<div class="services-grid">
+				{
+					servicesData.map((service, index) => (
+						<div class="service-card" data-index={index}>
+							<div class="service-icon-wrapper">
+								<div class="service-number">
+									{String(index + 1).padStart(2, "0")}
+								</div>
+								<div class="service-icon-bg" />
+							</div>
+							<div class="service-content">
+								<h3 class="service-title">{service.name}</h3>
+								<p class="service-description">{service.description}</p>
+								<div class="service-hover-line" />
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- Packages Section with Card Design -->
+	<section class="packages-section">
+		<div class="packages-container">
+			<div class="section-header">
+				<span class="section-tag">Featured Packages</span>
+				<h2 class="section-title">Curated for Your Needs</h2>
+				<p class="section-description">
+					Choose from our carefully curated packages designed to meet your
+					specific event needs and budget requirements.
+				</p>
+			</div>
+
+			<div class="packages-grid">
+				{
+					packagesData.map((pkg, index) => (
+						<div class="package-card" data-featured={index === 2}>
+							<div class="package-header">
+								<div class="package-icon">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="32"
+										height="32"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.5"
+									>
+										<path d="m7.5 4.27 9 5.15" />
+										<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+										<path d="m3.3 7 8.7 5 8.7-5" />
+										<path d="M12 22V12" />
+									</svg>
+								</div>
+								{index === 2 && <span class="featured-badge">Popular</span>}
+							</div>
+							<div class="package-content">
+								<h3 class="package-title">{pkg.name}</h3>
+								<p class="package-description">{pkg.description}</p>
+							</div>
+							<button class="package-button">
+								<span>Learn More</span>
+								<svg
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+								>
+									<path d="M5 12h14M12 5l7 7-7 7" />
+								</svg>
+							</button>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section with Visual Interest -->
+	<section class="services-cta">
+		<div class="cta-background">
+			<div class="cta-pattern"></div>
+		</div>
+		<div class="cta-container">
+			<div class="cta-content">
+				<h2 class="cta-title">Ready to Create Your Dream Event?</h2>
+				<p class="cta-description">
+					Let's work together to bring your vision to life. Contact us for a
+					personalized consultation and discover how we can make your event
+					extraordinary.
+				</p>
+				<div class="cta-buttons">
+					<a href="/contact" class="btn-primary">
+						<span>Get Started</span>
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+						>
+							<path d="M5 12h14M12 5l7 7-7 7"></path>
+						</svg>
+					</a>
+					<a href="/gallery" class="btn-secondary">
+						<span>View Our Work</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</PageLayout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: "0px 0px -50px 0px",
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach((entry) => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add("animate-in");
+			}
+		});
+	}, observerOptions);
+
+	document
+		.querySelectorAll(".service-card, .package-card, .section-header")
+		.forEach((el) => {
+			observer.observe(el);
+		});
+
+	// Smooth scroll for hero indicator
+	document
+		.querySelector(".hero-scroll-indicator")
+		?.addEventListener("click", () => {
+			document.querySelector(".all-services-section")?.scrollIntoView({
+				behavior: "smooth",
+			});
+		});
+</script>

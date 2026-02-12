@@ -1,0 +1,159 @@
+// Modern CSS Imports with @use
+@forward "./variables";
+@forward "./typography";
+@forward "./layout";
+
+// Modern font imports
+@import url("https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap");
+
+// Modern font-face with better browser support
+@font-face {
+	font-family: "Garnetta";
+	src: url("/src/assets/fonts/Garnetta.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap; // Critical for performance
+}
+
+:root {
+	--color-background-light: #fdfaf7;
+	--color-background-dark: #60564f;
+	--color-text-dark: #2e2b28;
+	--color-text-light: #fdfaf7;
+	--color-accent: #a67c52;
+	--color-accent-light: #f7e7ce;
+	--color-white: #ffffff;
+	--color-dark: #222222;
+
+	// Modern color spaces for better gradients
+	--color-accent-oklch: oklch(65% 0.15 65);
+
+	// Transition variables
+	--transition-base: 0.3s ease-in-out;
+	--transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+	--font-garnetta: "Garnetta", serif;
+	--font-abstract: "WindSong", serif;
+}
+
+// Modern reset and base styles
+html {
+	scroll-behavior: smooth;
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+	box-sizing: border-box;
+
+	// Respect user motion preferences
+	@media (prefers-reduced-motion: reduce) {
+		scroll-behavior: auto;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+body {
+	font-family: var(--font-garnetta);
+	text-rendering: optimizeSpeed; // Performance optimization
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+// Utility classes with modern practices
+.text-accent {
+	color: var(--color-accent-light);
+}
+
+.feature-line {
+	width: 2px;
+	height: 120px;
+	background-color: var(--color-accent);
+	margin: 0 2rem;
+}
+
+// Modern button mixin (replaces @extend)
+@mixin button-base {
+	padding: 1rem 1.5rem;
+	margin: 1rem 0;
+	border-radius: 5px;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background-color var(--transition-base),
+		color var(--transition-base), transform 0.2s ease-in-out,
+		border-color var(--transition-base);
+	background-color: var(--color-background-light);
+	color: var(--color-accent);
+	border: 1px solid transparent;
+
+	// Modern interaction states
+	&:hover {
+		background-color: var(--color-accent);
+		color: var(--color-text-light);
+		transform: translateY(-1px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	&:active {
+		transform: translateY(0);
+	}
+
+	// Respect reduced motion
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.button-border {
+	@include button-base;
+	border: 1px solid var(--color-accent);
+}
+
+.button-colored {
+	@include button-base;
+	background-color: var(--color-background-light);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	padding: 1rem 2.5rem;
+}
+
+.divider-line {
+	width: 100%;
+	height: 1px;
+	margin: 1.5rem 0;
+	background-color: var(--color-dark);
+}
+
+// Prevent horizontal overflow globally
+img,
+video,
+iframe {
+	max-width: 100%;
+	height: auto;
+}
+
+// Ensure all sections respect container width
+section {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow-x: hidden;
+}
+
+// Modern container query support
+@supports (container-type: inline-size) {
+	.card {
+		container-type: inline-size;
+	}
+}

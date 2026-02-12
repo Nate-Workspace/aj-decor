@@ -1,0 +1,146 @@
+.nav-bar {
+	width: 100%;
+	// Use a subtle border matching the aesthetic
+	border-bottom: 1px solid var(--color-border-subtle);
+	// Make it stay at the top
+	position: sticky;
+	top: 0;
+	z-index: 50; // Ensure it's above other content
+	font-family: var(--font-garnetta);
+	text-transform: uppercase;
+
+	&--white {
+		background-color: #ffffff;
+	}
+
+	// border: 1px solid blue;
+}
+
+.nav-container {
+	// Standard container to center content
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 1.5rem 2rem; // Vertical padding for height, horizontal for spacing
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative; // For positioning the mobile menu
+}
+
+.nav-logo {
+	font-family: var(--font-serif);
+	font-size: 1.75rem; // 28px
+	font-weight: 700;
+	color: var(--color-primary-dark);
+	text-decoration: none;
+
+	img {
+		width: 60px;
+	}
+}
+
+.nav-links-desktop {
+	display: none; // Hidden on mobile by default
+	gap: 2.5rem; // Space between links
+
+	@media (min-width: 768px) {
+		display: flex; // Show on tablet/desktop
+		align-items: center;
+	}
+}
+
+.nav-link {
+	font-size: 0.95rem; // 15px
+	font-weight: 500;
+	color: var(--color-primary-light);
+	text-decoration: none;
+	letter-spacing: 0.05em;
+	padding: 0.5rem 0;
+	transition: color 0.3s ease;
+
+	&:hover {
+		color: var(--color-primary-dark);
+	}
+}
+
+// Mobile Menu Toggle (Hamburger)
+.nav-toggle {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	width: 2rem; // 32px
+	height: 1.5rem; // 24px
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	z-index: 60; // Needs to be above the mobile menu panel
+
+	@media (min-width: 768px) {
+		display: none; // Hide on desktop
+	}
+
+	.hamburger-line {
+		width: 100%;
+		height: 2px;
+		background-color: var(--color-primary-dark);
+		border-radius: 10px;
+		transition: all 0.3s ease-in-out;
+	}
+
+	// Animate hamburger to 'X' when open
+	&[aria-expanded="true"] {
+		.hamburger-line:nth-child(1) {
+			transform: rotate(45deg) translate(5px, 5px);
+		}
+		.hamburger-line:nth-child(2) {
+			opacity: 0; // Fade out middle line
+		}
+		.hamburger-line:nth-child(3) {
+			transform: rotate(-45deg) translate(5px, -5px);
+		}
+	}
+}
+
+// Mobile Menu Panel
+.nav-links-mobile {
+	display: none; // Hidden by default
+	position: absolute;
+	top: 100%; // Position it right below the nav-bar
+	left: 0;
+	right: 0;
+	width: 100%;
+	background-color: var(--color-background);
+	flex-direction: column;
+	align-items: center;
+	padding: 2rem 0;
+	box-shadow: 0 10px 20px rgba(74, 59, 53, 0.03); // Subtle shadow
+	border-top: 1px solid var(--color-border-subtle);
+
+	&.is-open {
+		display: flex; // Show when toggled
+	}
+
+	@media (min-width: 768px) {
+		display: none !important; // Never show on desktop
+	}
+}
+
+.nav-link-mobile {
+	font-size: 1.25rem; // 20px
+	font-family: var(--font-serif); // Use serif for the mobile links
+	color: var(--color-primary-dark);
+	text-decoration: none;
+	padding: 1rem 0;
+	transition: opacity 0.3s ease;
+
+	&:hover {
+		opacity: 0.7;
+	}
+}
+
+// Optional: body scroll lock when menu is open
+// :global() targets the <body> tag outside the component scope.
+:global(body.noscroll) {
+	overflow: hidden;
+}

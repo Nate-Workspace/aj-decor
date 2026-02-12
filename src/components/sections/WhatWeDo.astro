@@ -1,0 +1,36 @@
+---
+const cards = [0, 1, 2];
+---
+
+<section class="what-we-do">
+	<div class="what-we-do__inner">
+		<h2 class="what-we-do__title">What We Do</h2>
+		<p class="what-we-do__subtitle">
+			We are the first and the only crowdfunding platform enabling you to help
+			finance our farmers.
+		</p>
+
+		<div class="what-we-do__grid">
+			{
+				cards.map((index) => (
+					<article
+						class={
+							"what-we-do__card " +
+							(index === 1 ? "what-we-do__card--dark" : "")
+						}
+					>
+						<div class="what-we-do__card-header-wrapper">
+							<div class="what-we-do__card-icon">👤</div>
+							<h3 class="what-we-do__card-title">Lorem Ipsum</h3>
+						</div>
+						<p class="what-we-do__card-text">
+							Lorem Ipsum is simply dummy text of the printing and typesetting
+							industry. Lorem Ipsum has been the industry's standard dummy text
+							ever since.
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,262 @@
+---
+import PageLayout from "../layouts/page-layout.astro";
+import HomeHeader from "../components/home/home-header.astro";
+import {
+	differentiatorsData,
+	servicesData,
+	packagesData,
+	galleryData,
+	testimonials,
+} from "../data/home-data";
+
+import brideImage from "../assets/images/bride.png";
+import servicesImage1 from "../assets/images/home-services.jpg";
+import servicesImage2 from "../assets/images/home-services2.jpg";
+import servicesImage3 from "../assets/images/home-services3.jpg";
+
+const serviceImages = [servicesImage1, servicesImage2, servicesImage3];
+
+import "../styles/home.styles.scss";
+---
+
+<PageLayout>
+	<HomeHeader />
+
+	<div class="home-mission">
+		<h1 class="mission">OUR MISSION IS SIMPLE</h1>
+		<p>
+			CREATE A ONE-OF-A-KIND BACKDROP, <br /> BRING PEOPLE TOGETHER, CELEBRATE LOVE
+			& <br /> HAVE THE BEST TIME DOING IT.
+		</p>
+	</div>
+
+	<!-- Main hero content -->
+	<div class="home-about-content">
+		<div class="home-about-content-inner">
+			<!-- Left side text content -->
+			<div class="hero-text">
+				<h1 class="main-title">
+					Turning ambitious ideas into unforgettable events.
+				</h1>
+				<div class="features">
+					<div class="feature-more">
+						<p>
+							AJ Decor transforms every event into an unforgettable experience
+							by crafting elegant, intentional, and beautifully curated spaces
+							that tell your story with style, heart, and a touch of magical
+							artistry that brings every moment to life.
+						</p>
+						<button class="button-border">Discover More</button>
+					</div>
+					<span class="feature-line"></span>
+
+					<p class="feature-item">
+						They're defying the norm and redefining what it means to have
+						unforgettable day.
+					</p>
+				</div>
+			</div>
+		</div>
+		<!-- Right side image -->
+		<div class="home-about-image-right">
+			<img
+				src={brideImage.src}
+				alt="AJ, Event Organizer"
+				class="profile-image"
+			/>
+		</div>
+	</div>
+
+	<section class="diff-section">
+		<div class="diff-container">
+			<h2 class="section-title">{differentiatorsData.sectionTitle}</h2>
+			<p class="section-desc">
+				{differentiatorsData.sectionDesc}
+			</p>
+
+			<div class="diff-grid">
+				{
+					differentiatorsData.items.map((item) => (
+						<div class="diff-item">
+							<span class="diff-number">{item.number}</span>
+							<h3 class="diff-title">{item.title}</h3>
+							<p class="diff-description">{item.description}</p>
+						</div>
+					))
+				}
+			</div>
+
+			<div class="cta-container">
+				<a href={differentiatorsData.ctaButton.href} class="button-colored">
+					{differentiatorsData.ctaButton.text}
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Services Section -->
+	<section class="services-section">
+		<div class="services-container">
+			<!-- Section Header -->
+			<div class="section-header">
+				<h2 class="main-title-deco">
+					{servicesData.sectionHeader.decorativeTitle}
+				</h2>
+				<div class="services-header-title">
+					<p class="pre-title">{servicesData.sectionHeader.preTitle}</p>
+					<p class="sub-title">{servicesData.sectionHeader.subTitle}</p>
+				</div>
+				<p class="sub-desc">
+					{servicesData.sectionHeader.description}
+				</p>
+			</div>
+
+			<!-- Services Grid -->
+			<div class="services-grid">
+				{
+					servicesData.services.map((service, index) => (
+						<a href={service.href} class="service-card">
+							<div class="card-deco-wrapper">
+								<span class="card-year">{service.year}</span>
+							</div>
+							<div class="card-image-wrapper">
+								<img src={serviceImages[index].src} alt={service.image.alt} />
+							</div>
+						</a>
+					))
+				}
+			</div>
+
+			<!-- View All Link -->
+			<div class="view-all-container">
+				<a href={servicesData.viewAll.href} class="button-border">
+					{servicesData.viewAll.text}
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Package Section -->
+	<section class="packages-section">
+		<div class="packages-container">
+			<!-- Section Header -->
+			<div class="section-header">
+				<h2 class="section-title">{packagesData.sectionTitle}</h2>
+				<p class="section-desc">{packagesData.sectionDesc}</p>
+			</div>
+
+			<!-- Packages Grid -->
+			<div class="packages-grid">
+				{
+					packagesData.packages.map((pkg, index) => (
+						<a
+							href={pkg.href}
+							class={`package-card ${index === 1 ? "middle-card" : "side-card"}`}
+							style={`background-image: url('${pkg.image.asset.src}')`}
+						>
+							<div class="card-overlay">
+								<div class="card-content">
+									<h3 class="card-title">{pkg.title}</h3>
+									<p class="card-description">{pkg.description}</p>
+									<span class="card-button">{pkg.buttonText}</span>
+								</div>
+							</div>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="gallery-section">
+		<div class="gallery-container">
+			<div class="section-header">
+				<h2 class="section-title">Gallery</h2>
+				<span class="section-subtitle">You create</span>
+			</div>
+
+			<div class="gallery-grid">
+				{
+					galleryData.map((item, index) => (
+						<div class={`gallery-item item-${index + 1} ${item.span}`}>
+							{item.type === "image" && item.asset ? (
+								<a href="/gallery" class="image-wrapper">
+									<img src={item.asset.src} alt={item.alt} loading="lazy" />
+									<div class="overlay" />
+								</a>
+							) : item.title === "Works" ? (
+								<div class="text-wrapper special-desc">
+									<h3>Description</h3>
+									<p>{item.desc}</p>
+								</div>
+							) : (
+								<div class="text-wrapper">
+									<h3>{item.title}</h3>
+									<p>{item.desc}</p>
+
+									<div class="cta-container">
+										<a href="/gallery" class="cta-button">
+											SEE MORE WORK
+										</a>
+									</div>
+								</div>
+							)}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="testimonials-section">
+		<div class="testimonials-container">
+			<!-- Section Header (Using the same subtle decorative style) -->
+			<div class="section-header">
+				<h2 class="section-title">Testimonials</h2>
+				<span class="section-subtitle">What clients say</span>
+			</div>
+
+			<!-- Testimonial Grid -->
+			<div class="testimonials-grid">
+				{
+					testimonials.map((testimonial) => (
+						<div class="testimonial-card">
+							<div class="quote-icon">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="36"
+									height="36"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="lucide lucide-quote"
+								>
+									<path d="M3 21v-7a3 3 0 0 1 3-3h3c1 0 2 .4 2 1v3c0 1-1 2-2 2H3Z" />
+									<path d="M12 21v-7a3 3 0 0 1 3-3h3c1 0 2 .4 2 1v3c0 1-1 2-2 2h-7Z" />
+								</svg>
+							</div>
+
+							<p class="quote-text">{testimonial.quote}</p>
+
+							<div class="client-info">
+								<img
+									src={testimonial.image}
+									alt={testimonial.name}
+									class="client-avatar"
+									loading="lazy"
+								/>
+								<div class="client-details">
+									<h4 class="client-name">{testimonial.name}</h4>
+									<p class="client-role">{testimonial.role}</p>
+								</div>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+</PageLayout>

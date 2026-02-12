@@ -1,0 +1,22 @@
+---
+import PageLayout from "../layouts/page-layout.astro";
+import AboutHero from "../components/sections/AboutHero.astro";
+import AboutIntro from "../components/sections/AboutIntro.astro";
+import StatsBar from "../components/sections/StatsBar.astro";
+import WhatWeDo from "../components/sections/WhatWeDo.astro";
+import BuildBeauty from "../components/sections/BuildBeauty.astro";
+import Testimonials from "../components/sections/Testimonials.astro";
+import NavBar from "../components/nav-bar.astro";
+import "../styles/about.styles.scss";
+---
+
+<PageLayout>
+	<a id="top"></a>
+	<NavBar />
+	<AboutHero />
+	<AboutIntro />
+	<StatsBar />
+	<WhatWeDo />
+	<BuildBeauty />
+	<Testimonials />
+</PageLayout>

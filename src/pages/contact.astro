@@ -1,0 +1,102 @@
+---
+import PageLayout from "../layouts/page-layout.astro";
+import NavBar from "../components/nav-bar.astro";
+import ContactForm from "../components/contact/contact-form.astro";
+import NewsLetter from "../components/contact/news-letter.astro";
+import "../styles/contact.styles.scss";
+import { socialLinksData } from "../data/social-link.js";
+---
+
+<PageLayout>
+	<NavBar />
+
+	<main class="contact-page">
+		<div class="contact-container">
+			<!-- Page Header -->
+			<div class="page-header">
+				<h1 class="page-title">CONTACT US</h1>
+				<div class="breadcrumb">
+					<a href="/">HOME</a>
+					<span class="separator">/</span>
+					<span class="current">CONTACT</span>
+				</div>
+			</div>
+
+			<!-- Main Contact Section -->
+			<section class="contact-main">
+				<div class="contact-grid">
+					<!-- Left Column - Contact Info -->
+					<div class="contact-info">
+						<h2 class="section-title">GET IN TOUCH</h2>
+
+						<div class="contact-text">
+							<p class="intro-text">
+								Have questions? We may have your answer in our FAQ section -
+								Take a quick look here!
+							</p>
+							<p class="sub-text">
+								CONTACT US VIA THE FORM BELOW & WE'LL GET BACK TO YOU AS SOON AS
+								WE CAN.
+							</p>
+						</div>
+
+						<div class="contact-details">
+							<div class="contact-item">
+								<h3 class="detail-label">EMAIL</h3>
+								<a href="mailto:info@ajdecor.com" class="detail-value"
+									>info@ajdecor.com</a
+								>
+							</div>
+
+							<div class="contact-item">
+								<h3 class="detail-label">PHONE</h3>
+								<a href="tel:+251912348678" class="detail-value"
+									>+251 91 234 8678</a
+								>
+							</div>
+
+							<div class="contact-item">
+								<h3 class="detail-label">ADDRESS</h3>
+								<address class="detail-value">
+									London Café, Piyazza<br />
+									Hawassa, Ethiopia
+								</address>
+							</div>
+
+							<div class="contact-item">
+								<h3 class="detail-label">SOCIAL</h3>
+								<div class="social-links">
+									{
+										socialLinksData.map((social) => (
+											<a
+												href={social.href}
+												class="social-link"
+												aria-label={social.ariaLabel}
+											>
+												<img
+													src={social.icon.src}
+													alt={social.ariaLabel}
+													class={social.iconClass}
+												/>
+											</a>
+										))
+									}
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Right Column - Contact Form -->
+					<div class="contact-form-section">
+						<ContactForm />
+					</div>
+				</div>
+			</section>
+
+			<!-- Newsletter Section -->
+			<section class="newsletter-section">
+				<NewsLetter />
+			</section>
+		</div>
+	</main>
+</PageLayout>

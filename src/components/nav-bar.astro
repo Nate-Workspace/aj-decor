@@ -1,0 +1,75 @@
+---
+// src/components/nav-bar.astro
+// We import the links from the data file you specified.
+// Note: Make sure the path is correct (.js extension is added)
+import { navLinks } from "../data/nav-link.js";
+import "../styles/components/nav-bar.styles.scss";
+import ajDecorLogo from "../assets/logo/aj-decor-logo.png";
+
+const navLinksPart1 = navLinks.slice(0, 3); // first 3
+const navLinksPart2 = navLinks.slice(3); // remaining
+
+const currentPath = Astro.url.pathname;
+const whiteBgPaths = [
+	"/contact",
+	"/gallery",
+	"/about",
+	"/products",
+	"/services",
+];
+
+const useWhiteBg = whiteBgPaths.includes(currentPath);
+---
+
+<nav class={"nav-bar" + (useWhiteBg ? " nav-bar--white" : "")}>
+	<div class="nav-container">
+		<!-- Logo based on the "AJ" in your design's footer -->
+
+		<!-- Desktop Navigation Links -->
+		<div class="nav-links-desktop">
+			{
+				navLinksPart1.map((link) => (
+					<a href={link.href} class="nav-link">
+						{link.name}
+					</a>
+				))
+			}
+			<a href="/" class="nav-logo" aria-label="AJ Decor - Home">
+				<img src={ajDecorLogo.src} alt="AJ Decor Logo" />
+			</a>
+			{
+				navLinksPart2.map((link) => (
+					<a href={link.href} class="nav-link">
+						{link.name}
+					</a>
+				))
+			}
+		</div>
+
+		<!-- Mobile Menu Toggle (Hamburger) -->
+		<button
+			class="nav-toggle"
+			id="mobile-menu-button"
+			aria-label="Toggle menu"
+			aria-expanded="false"
+			aria-controls="mobile-menu"
+		>
+			<span class="hamburger-line"></span>
+			<span class="hamburger-line"></span>
+			<span class="hamburger-line"></span>
+		</button>
+
+		<!-- Mobile Menu Panel -->
+		<div class="nav-links-mobile" id="mobile-menu" role="region">
+			{
+				navLinks.map((link) => (
+					<a href={link.href} class="nav-link-mobile">
+						{link.name}
+					</a>
+				))
+			}
+		</div>
+	</div>
+</nav>
+
+<script src="../scripts/nav-toggle.js"></script>

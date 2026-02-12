@@ -1,0 +1,74 @@
+---
+const logo = "/images/logo.jpg";
+---
+
+<header class="header">
+    <div class="header__inner">
+      <nav class="header__nav">
+        <a href="/">HOME</a>
+        <a href="/services">SERVICES</a>
+        <a href="/gallery">GALLERY</a>
+      </nav>
+  
+      <div class="header__logo">
+        <img src={logo} alt="Hero"/>
+      </div>
+
+      <nav class="header__nav">
+        <a href="/products">PRODUCTS</a>
+        <a href="/contact">CONTACT</a>
+        <a href="/about">ABOUT</a>
+      </nav>
+    </div>
+  </header>
+
+  
+
+  <style lang="scss">
+    @import "../styles/variables";
+  
+    .header {
+      background-color: $bg-main;
+  
+      &__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: 1.5rem;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-inline: 1.5rem;
+      }
+  
+      &__nav {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+  
+        a {
+          text-decoration: none;
+          color: inherit;
+  
+          &:hover {
+            opacity: 0.6;
+          }
+        }
+      }
+  
+      &__logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+  
+        img {
+          max-height: 3rem;
+          width: auto;
+          height: auto;
+          display: block;
+        }
+      }
+    }
+  </style>
+  
